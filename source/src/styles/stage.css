@@ -1,0 +1,72 @@
+.stage{height:560svh;position:relative}
+.stage__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--paper)}
+.stage__poster img,.stage__canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage__poster img{object-fit:contain;object-position:50% 50%}
+.stage__canvas{opacity:0}
+.stage__canvas.is-ready{opacity:1}
+
+.hero{position:absolute;inset:0;padding:0 var(--m);pointer-events:none;will-change:transform,opacity}
+.hero__title{position:absolute;left:var(--m);top:calc(var(--bar) + 13svh);font-size:var(--t-display);line-height:.92;letter-spacing:-.042em;margin-left:-.045em}
+.hero__title span{display:block}
+.hero__foot{position:absolute;left:var(--m);bottom:calc(clamp(74px,12svh,130px));width:min(27rem,37vw);display:grid;gap:1.4rem}
+.hero__cta{display:flex;align-items:center;gap:1.3rem;font-family:var(--mono);font-size:var(--t-mono);white-space:nowrap}
+.hero__cta .btn{font-family:var(--sans);font-size:var(--t-body);pointer-events:auto}
+
+.phases{position:absolute;inset:0;pointer-events:none}
+.phase{position:absolute;left:var(--m);top:calc(var(--bar) + 5svh);width:min(31rem,34vw);opacity:0;visibility:hidden}
+.phase h2{font-size:var(--t-lead);line-height:1.02;font-weight:250;margin-bottom:.9rem}
+.phase p{max-width:25rem;color:var(--graphite)}
+
+.callouts{position:absolute;inset:0;pointer-events:none;font-size:var(--t-small);line-height:1.2}
+.co{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+.co__line{position:absolute;left:0;top:0;width:1px;height:1px;background:var(--ink);transform-origin:0 0}
+.co__dot{position:absolute;left:-3px;top:-3px;width:7px;height:7px;border:1px solid var(--ink);background:var(--paper);border-radius:50%}
+.co__text{position:absolute;left:0;top:0;white-space:nowrap}
+.co--index .co__text{font-size:var(--t-mono);color:var(--graphite)}
+.co--index .co__line{background:var(--hair);background:rgb(22 21 20/.34)}
+.co--index .co__dot{width:5px;height:5px;left:-2px;top:-2px;background:var(--ink)}
+
+/* the minute track doubles as the progress scale: 60 ticks, one claret hand */
+.scale{position:absolute;left:var(--m);right:var(--m);bottom:calc(18px + env(safe-area-inset-bottom));height:34px;font-family:var(--mono);font-size:var(--t-mono);line-height:1;color:var(--graphite)}
+.scale__ticks{position:absolute;inset:auto 0 0;height:7px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - 1px)/60));opacity:.42}
+.scale__ticks::after{content:'';position:absolute;inset:-4px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - 1px)/12))}
+.scale__hand{position:absolute;left:0;bottom:0;width:100%;height:24px;will-change:transform}
+.scale__hand::before{content:'';position:absolute;left:-.5px;bottom:0;width:2px;height:100%;background:var(--claret)}
+.scale__hint{position:absolute;right:0;top:0}
+.scale__value{position:absolute;right:0;top:-6px;opacity:0;color:var(--ink);display:flex;gap:.35em;align-items:center}
+.scale__value b{font-weight:400}
+
+
+@media (max-width:1100px) and (min-aspect-ratio:9/10){.hero__foot{width:39vw}.hero__foot p{font-size:.9375rem}.phase{width:38vw}}
+
+/* portrait: its own frames, its own composition */
+@media (max-aspect-ratio:899/1000){
+  .stage{height:520svh}
+  .stage__poster img{inset:auto;left:50%;top:calc((var(--bar) + env(safe-area-inset-top))*.95 + 4svh);width:min(100vw,51.6svh);height:auto;transform:translateX(-50%)}
+  .hero__title{top:calc(var(--bar) + 1.5svh + env(safe-area-inset-top));font-size:min(15.2vw,9.2svh);line-height:.9}
+  .hero__foot{left:var(--m);right:var(--m);width:auto;max-width:34rem;bottom:calc(66px + env(safe-area-inset-bottom));gap:1rem}
+  .hero__foot p{font-size:.9375rem;line-height:1.42}
+  .hero__cta{gap:.9rem}.hero__cta .btn{padding-inline:1.1rem;font-size:1rem}
+  .phase{top:auto;bottom:calc(66px + env(safe-area-inset-bottom));left:0;right:0;width:auto;padding:3.4rem var(--m) 0;background:linear-gradient(to bottom,rgb(243 241 236/0),rgb(243 241 236/.93) 3rem)}
+  .phase h2{font-size:clamp(1.6rem,7vw,3rem);margin-bottom:.5rem}
+  .phase p{font-size:.9375rem;line-height:1.42;max-width:32rem}
+  .scale__ticks{background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - 1px)/60))}
+}
+
+/* small phones: the title, the watch and the button, nothing on top of the watch */
+@media (max-aspect-ratio:899/1000) and (max-height:720px){
+  .hero__foot>p:first-child{display:none}
+  .phase p{font-size:.875rem}
+  .phase h2{font-size:1.45rem;margin-bottom:.35rem}
+}
+@media (max-width:350px){.hero__cta{gap:.6rem;font-size:.7rem}.hero__cta .btn{padding-inline:.8rem;font-size:.9375rem}}
+
+/* reduced motion: no pinning, two stills and plain text */
+.is-still .stage{height:auto}
+.is-still .stage__pin{position:relative;height:auto;overflow:visible}
+.is-still .stage__canvas,.is-still .scale,.is-still .callouts{display:none}
+.is-still .hero{position:relative;height:100svh}
+.is-still .stage__poster img{height:100svh}
+.is-still .phases{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.5rem var(--gap);padding:6vh var(--m) 12vh}
+.is-still .phases::before{content:'';grid-column:1/-1;aspect-ratio:16/9;background:url('/seq/desk/120.webp') center/contain no-repeat}
+.is-still .phase{position:static;opacity:1;visibility:visible;width:auto;padding:0;background:none}

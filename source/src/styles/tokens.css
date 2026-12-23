@@ -1,0 +1,36 @@
+@font-face{font-family:'Tierce Serif';src:url('/fonts/serif-lat.woff2') format('woff2');font-weight:200 400;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2009,U+2013-2014,U+2018-201E,U+2026,U+202F,U+2032-2033,U+2212}
+@font-face{font-family:'Tierce Serif';src:url('/fonts/serif-cyr.woff2') format('woff2');font-weight:200 400;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Tierce Serif';src:url('/fonts/serif-ext.woff2') format('woff2');font-weight:200 400;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:'Golos';src:url('/fonts/golos-lat.woff2') format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2009,U+2013-2014,U+2018-201E,U+2026,U+202F,U+2032-2033,U+2212}
+@font-face{font-family:'Golos';src:url('/fonts/golos-cyr.woff2') format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Golos';src:url('/fonts/golos-ext.woff2') format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:'Plex Mono';src:url('/fonts/mono-lat.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2009,U+2013-2014,U+2018-201E,U+2026,U+202F,U+2032-2033,U+2212}
+@font-face{font-family:'Plex Mono';src:url('/fonts/mono-cyr.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Plex Mono';src:url('/fonts/mono-ext.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+20BD}
+/* metric-matched fallbacks keep the layout still while the fonts arrive */
+@font-face{font-family:'Serif Fallback';src:local('Times New Roman');size-adjust:104%;ascent-override:100%;descent-override:32%;line-gap-override:0%}
+@font-face{font-family:'Golos Fallback';src:local('Arial');size-adjust:104%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+
+:root{
+  --paper:#F3F1EC; --paper-deep:#E8E5DE; --ink:#161514; --graphite:#57534D; --hair:rgb(22 21 20/.17);
+  --night:#0C0C0D; --bone:#ECE8DF; --smoke:#A29D94; --hair-night:rgb(236 232 223/.2);
+  --claret:#8E1220;
+
+  --serif:'Tierce Serif','Serif Fallback',Georgia,serif;
+  --sans:'Golos','Golos Fallback',system-ui,sans-serif;
+  --mono:'Plex Mono',ui-monospace,Menlo,monospace;
+
+  /* six sizes, no more */
+  --t-display:clamp(3.3rem,min(7.2vw,13.4svh),13rem);
+  --t-title:clamp(2.6rem,5.6vw,8.4rem);
+  --t-lead:clamp(1.75rem,2.75vw,3.9rem);
+  --t-body:1.0625rem;
+  --t-small:.875rem;
+  --t-mono:.8125rem;
+
+  --m:clamp(20px,3.4vw,104px);
+  --gap:clamp(12px,1.7vw,40px);
+  --bar:clamp(56px,5vw,84px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+@media (min-width:1800px){:root{font-size:clamp(16px,.52vw + 6.6px,21px)}}
