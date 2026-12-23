@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TIERCE Fraction 40: механические часы, разобранные на терции</title>
+  <meta name="description" content="Fraction 40: автоматические часы с калибром T.216, развёрнутым к циферблату. Прокрутите страницу, и часы разберутся на 214 деталей. Концептуальный проект.">
+  <meta name="theme-color" content="#F3F1EC">
+  <link rel="canonical" href="https://lostsoul1core-dot.github.io/tierce/">
+  <meta property="og:url" content="https://lostsoul1core-dot.github.io/tierce/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="TIERCE">
+  <meta property="og:title" content="TIERCE Fraction 40">
+  <meta property="og:description" content="Автоматические часы, которые разбираются по мере прокрутки. Калибр T.216, 216 экземпляров.">
+  <meta property="og:image" content="https://lostsoul1core-dot.github.io/tierce/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Часы TIERCE Fraction 40, разобранные вдоль одной оси">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./fonts/serif-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="./seq/desk/000.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="./seq/mob/000.webp" media="(max-aspect-ratio: 899/1000)" fetchpriority="high">
+  <script>document.documentElement.classList.replace('no-js','js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TIERCE Fraction 40","url":"https://lostsoul1core-dot.github.io/tierce/","inLanguage":"ru","description":"Концептуальный сайт вымышленной часовой мануфактуры. Проект для портфолио."}</script>
+  <script type="module" crossorigin src="./assets/index.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <symbol id="tierce" viewBox="0 0 104 100"><path d="M11.2 0h21l-14.8 100H5.6z"/><path d="M43.2 0h21l-14.8 100H37.6z"/><path d="M75.2 0h21l-14.8 100H69.6z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#mechanism">Перейти к описанию часов</a>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <svg class="intro__mark" viewBox="0 0 104 100"><path d="M11.200 0h21l-14.8 100H5.600z"/><path d="M43.200 0h21l-14.8 100H37.600z"/><path d="M75.200 0h21l-14.8 100H69.600z"/></svg>
+  </div>
+
+  <header class="bar" id="bar">
+    <a class="bar__logo" href="#top" aria-label="TIERCE, к началу страницы">
+      <svg class="mark" viewBox="0 0 104 100" aria-hidden="true"><use href="#tierce"/></svg><span>TIERCE</span>
+    </a>
+    <nav class="bar__nav" aria-label="Разделы">
+      <a href="#mechanism">Механизм</a>
+      <a href="#materials">Материалы</a>
+      <a href="#collection">Исполнения</a>
+      <a href="#specs">Характеристики</a>
+    </nav>
+    <a class="bar__order" href="#order">Заказать</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu"><span>Меню</span></button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Меню">
+      <a href="#mechanism">Механизм</a>
+      <a href="#sign">Знак</a>
+      <a href="#materials">Материалы</a>
+      <a href="#collection">Исполнения</a>
+      <a href="#specs">Характеристики</a>
+      <a href="#order">Заказать</a>
+    </nav>
+    <p>Fraction 40, калибр T.216<br>216 экземпляров</p>
+  </div>
+
+  <main id="top">
+    <!-- 02 + 03: hero and the exploded view share one pinned stage -->
+    <section class="stage" id="stage" aria-label="Часы Fraction 40 и их устройство">
+      <div class="stage__pin">
+        <picture class="stage__poster">
+          <source media="(max-aspect-ratio: 899/1000)" srcset="./seq/mob/000.webp" width="900" height="1500">
+          <img src="./seq/desk/000.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="Часы Fraction 40 из стали с двенадцатигранным безелем, серебристым циферблатом и чёрным кожаным ремешком">
+        </picture>
+        <canvas class="stage__canvas" id="sequence" aria-hidden="true"></canvas>
+
+        <div class="hero" id="hero">
+          <h1 class="hero__title"><span>Внутри</span> <span>секунды ещё</span> <span>шестьдесят</span></h1>
+          <div class="hero__foot">
+            <p>Терция, шестидесятая доля секунды, дала имя мануфактуре TIERCE. Fraction&nbsp;40: автоматические часы, у которых механизм развёрнут к циферблату.</p>
+            <p class="hero__cta"><a class="btn" href="#collection">Выбрать исполнение</a><span>от 1&#8239;290&#8239;000&nbsp;₽</span></p>
+          </div>
+        </div>
+
+        <div class="phases" id="phases">
+          <article class="phase" data-phase="glass">
+            <h2>Первым уходит сапфир</h2>
+            <p>За ним снимают безель с двенадцатью гранями. Его держат шесть винтов, и все шлицы выставлены по окружности.</p>
+          </article>
+          <article class="phase" data-phase="dial">
+            <h2>Циферблат сложен, как бумага</h2>
+            <p>Шестьдесят складок, по одной на минуту. Соседние грани повёрнуты друг к другу, поэтому тон меняется от малейшего движения запястья.</p>
+          </article>
+          <article class="phase" data-phase="bridges">
+            <h2>Механизм стоит лицом к вам</h2>
+            <p>Обычно отделку прячут под задней крышкой. В калибре T.216 мосты и баланс вынесены на сторону циферблата.</p>
+          </article>
+          <article class="phase" data-phase="train">
+            <h2>Колёса передают доли секунды</h2>
+            <p>Баланс делает 28&#8239;800 полуколебаний в час. Между двумя ударами проходит семь с половиной терций.</p>
+          </article>
+          <article class="phase" data-phase="whole">
+            <h2>214 деталей на одной оси</h2>
+            <p>Один часовщик собирает калибр за 46 часов и ставит клеймо на ротор. Увидит его только мастер, который однажды откроет часы.</p>
+          </article>
+        </div>
+
+        <div class="callouts" id="callouts" aria-hidden="true"></div>
+
+        <div class="scale" id="scale" aria-hidden="true">
+          <span class="scale__hint">Прокрутите, чтобы разобрать часы</span>
+          <span class="scale__value"><b id="scaleValue">0</b><svg class="mark" viewBox="0 0 104 100" aria-hidden="true"><use href="#tierce"/></svg></span>
+          <span class="scale__ticks"></span>
+          <span class="scale__hand" id="scaleHand"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="mech" id="mechanism" data-tone="dark" aria-labelledby="mech-title">
+      <div class="mech__view" id="beat">
+        <img src="./img/mech.webp" srcset="./img/mech-1280.webp 1280w, ./img/mech.webp 2560w" sizes="(max-aspect-ratio: 9/10) 190vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="Калибр T.216 крупным планом: баланс с синей спиралью, рубины в золотых шатонах, мосты с женевскими волнами">
+        <canvas class="mech__beat" aria-hidden="true"></canvas>
+      </div>
+      <div class="mech__copy">
+        <h2 id="mech-title">Восемь ударов в&nbsp;секунду</h2>
+        <p>Спираль сжимается, анкер отпускает колесо на один зуб, спираль расходится. В кадре этот ход замедлен, чтобы его можно было разглядеть.</p>
+        <div class="tempo" role="group" aria-label="Скорость баланса">
+          <button type="button" data-tempo="8" aria-pressed="true">Замедлить в 8 раз</button>
+          <button type="button" data-tempo="1" aria-pressed="false">Реальный ход</button>
+          <button type="button" data-tempo="0" aria-pressed="false">Остановить</button>
+        </div>
+      </div>
+      <dl class="mech__facts">
+        <div><dt>Запас хода</dt><dd>72&nbsp;часа</dd></div>
+        <div><dt>Рубины</dt><dd>31&nbsp;камень</dd></div>
+        <div><dt>Частота</dt><dd>28&#8239;800&nbsp;пк/ч</dd></div>
+      </dl>
+    </section>
+
+    <!-- brand -->
+    <section class="sign" id="sign" aria-labelledby="sign-title">
+      <h2 id="sign-title" class="sr">Знак терции и история мануфактуры</h2>
+      <div class="sign__math" aria-hidden="true">
+        <p><span>1&nbsp;час</span><i>=</i><span>60<svg class="prime" viewBox="0 0 34 100"><path d="M11.2 0h21l-14.8 100H5.6z"/></svg></span><em>минут</em></p>
+        <p><span>1&nbsp;минута</span><i>=</i><span>60<svg class="prime prime--2" viewBox="0 0 66 100"><path d="M11.2 0h21l-14.8 100H5.6z"/><path d="M43.2 0h21l-14.8 100H37.6z"/></svg></span><em>секунд</em></p>
+        <p class="is-key"><span>1&nbsp;секунда</span><i>=</i><span>60<svg class="prime prime--3" viewBox="0 0 98 100"><path d="M11.2 0h21l-14.8 100H5.6z"/><path d="M43.2 0h21l-14.8 100H37.6z"/><path d="M75.2 0h21l-14.8 100H69.6z"/></svg></span><em>терций</em></p>
+      </div>
+      <div class="sign__story">
+        <p>Средневековые астрономы делили секунду дальше, на шестьдесят терций. Измерить их было нечем, и знак из трёх штрихов остался в таблицах.</p>
+        <p>В 2009 году Элоиз Карре, реставратор морских хронометров из <span class="nb">Валь-де-Рюз</span>, поставила его на свой первый механизм. Калибр T.216 вышел через двенадцать лет.</p>
+        <p>Номер взят из той же арифметики. В часе 216&#8239;000 терций, в серии 216 часов.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="mat" id="materials" aria-labelledby="mat-title">
+      <figure class="mat__dial"><img src="./img/dial.webp" srcset="./img/dial-1050.webp 1050w, ./img/dial.webp 2100w" sizes="(max-width: 760px) 120vw, 74vw" width="2100" height="1400" loading="lazy" decoding="async" alt="Циферблат под углом: складки, тёмные накладные индексы, красная секундная стрелка"></figure>
+      <div class="mat__text mat__text--a">
+        <h2 id="mat-title">Серебро, сталь, кожа</h2>
+        <p>Складки штампуют на латунной заготовке, потом серебрят. Индексы из тёмной стали ставят вручную, каждый на двух ножках.</p>
+      </div>
+      <figure class="mat__crown"><img src="./img/crown.webp" srcset="./img/crown-720.webp 720w, ./img/crown.webp 1440w" sizes="(max-width: 760px) 92vw, 46vw" width="1440" height="1800" loading="lazy" decoding="async" alt="Боковина корпуса и заводная головка с тремя штрихами"></figure>
+      <div class="mat__text mat__text--b">
+        <h3>Граница между матовым и зеркальным</h3>
+        <p>Плоскости корпуса сатинируют вдоль, фаски полируют до зеркала. Чтобы линия между ними осталась острой, полировку заканчивают деревянным притиром.</p>
+      </div>
+      <div class="mat__text mat__text--c">
+        <h3>Стежок через каждые три миллиметра</h3>
+        <p>Телячья кожа растительного дубления, подкладка без красителя. Со временем она потемнеет по форме запястья.</p>
+      </div>
+      <figure class="mat__strap"><img src="./img/strap.webp" srcset="./img/strap-1200.webp 1200w, ./img/strap.webp 2400w" sizes="(max-width: 760px) 172vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Ремешок из чёрной телячьей кожи со светлой подкладкой и частой строчкой"></figure>
+    </section>
+
+    <!-- 06 -->
+    <section class="col" id="collection" aria-labelledby="col-title" data-variant="steel">
+      <h2 id="col-title">Три исполнения</h2>
+      <p class="col__word" aria-hidden="true"><span data-word>сталь</span></p>
+      <div class="col__watch" id="viewer">
+        <img data-variant-img="steel" src="./img/watch-steel.webp" width="1300" height="1460" loading="lazy" decoding="async" alt="Fraction 40 в стали с серебристым циферблатом">
+        <img data-variant-img="graphite" src="./img/watch-graphite.webp" width="1300" height="1460" loading="lazy" decoding="async" alt="Fraction 40 в чёрном титане с рутениевым циферблатом" hidden>
+        <img data-variant-img="bordeaux" src="./img/watch-bordeaux.webp" width="1300" height="1460" loading="lazy" decoding="async" alt="Fraction 40 в стали с бордовым циферблатом и ремешком" hidden>
+        <canvas class="col__gl" tabindex="-1"></canvas>
+      </div>
+      <fieldset class="switch col__switch">
+        <legend class="sr">Исполнение</legend>
+        <label><input type="radio" name="variant-col" value="steel" checked><span><i class="sw sw--steel"></i>Сталь</span></label>
+        <label><input type="radio" name="variant-col" value="graphite"><span><i class="sw sw--graphite"></i>Графит</span></label>
+        <label><input type="radio" name="variant-col" value="bordeaux"><span><i class="sw sw--bordeaux"></i>Бордо</span></label>
+      </fieldset>
+      <button class="col__spin" type="button" id="spin"><span>Повернуть часы</span></button>
+      <dl class="col__facts" aria-live="polite">
+        <div><dt>Корпус</dt><dd data-field="case">Сталь 904L</dd></div>
+        <div><dt>Циферблат</dt><dd data-field="dial">Серебрёный, 60 складок</dd></div>
+        <div><dt>Ремешок</dt><dd data-field="strap">Чёрная телячья кожа</dd></div>
+        <div><dt>Вес</dt><dd data-field="weight">86 г</dd></div>
+        <div><dt>Тираж</dt><dd data-field="edition">108 из 216</dd></div>
+      </dl>
+    </section>
+
+    <!-- 07 -->
+    <section class="specs" id="specs" aria-labelledby="specs-title">
+      <h2 id="specs-title">Характеристики</h2>
+      <div class="specs__drawing" id="drawing"></div>
+      <div class="specs__tables">
+        <table>
+          <caption>Корпус</caption>
+          <tbody>
+            <tr><th scope="row">Диаметр</th><td>40 мм</td></tr>
+            <tr><th scope="row">Между ушками</th><td>48 мм</td></tr>
+            <tr><th scope="row">Толщина</th><td>13 мм со стеклом</td></tr>
+            <tr><th scope="row">Материал</th><td data-field="case">Сталь 904L</td></tr>
+            <tr><th scope="row">Стекло</th><td>Сапфир, антиблик с двух сторон</td></tr>
+            <tr><th scope="row">Водозащита</th><td>100 м</td></tr>
+            <tr><th scope="row">Вес с ремешком</th><td data-field="weight">86 г</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Калибр T.216</caption>
+          <tbody>
+            <tr><th scope="row">Завод</th><td>Автоматический, ротор из золота 22К</td></tr>
+            <tr><th scope="row">Деталей</th><td>214</td></tr>
+            <tr><th scope="row">Камней</th><td>31</td></tr>
+            <tr><th scope="row">Частота</th><td>28&#8239;800 пк/ч, 4 Гц</td></tr>
+            <tr><th scope="row">Запас хода</th><td>72 часа</td></tr>
+            <tr><th scope="row">Точность</th><td>от −2 до +4 с в сутки</td></tr>
+            <tr><th scope="row">Функции</th><td>Часы, минуты, центральная секунда</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Ремешок и серия</caption>
+          <tbody>
+            <tr><th scope="row">Ремешок</th><td data-field="strap">Чёрная телячья кожа</td></tr>
+            <tr><th scope="row">Ширина</th><td>22 мм у корпуса, 18 мм у пряжки</td></tr>
+            <tr><th scope="row">Референс</th><td data-field="ref">F40.1</td></tr>
+            <tr><th scope="row">Тираж</th><td data-field="edition">108 из 216</td></tr>
+            <tr><th scope="row">Гарантия</th><td>5 лет</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="order" id="order" aria-labelledby="order-title" data-variant="steel">
+      <div class="order__watch">
+        <img data-variant-img="steel" src="./img/front-steel.webp" width="1300" height="1700" loading="lazy" decoding="async" alt="Fraction 40, вид спереди, сталь">
+        <img data-variant-img="graphite" src="./img/front-graphite.webp" width="1300" height="1700" loading="lazy" decoding="async" alt="Fraction 40, вид спереди, графит" hidden>
+        <img data-variant-img="bordeaux" src="./img/front-bordeaux.webp" width="1300" height="1700" loading="lazy" decoding="async" alt="Fraction 40, вид спереди, бордо" hidden>
+      </div>
+      <div class="order__panel">
+        <h2 id="order-title">Fraction 40</h2>
+        <p class="order__price" data-field="price" aria-live="polite">1&#8239;290&#8239;000&nbsp;₽</p>
+        <fieldset class="switch">
+          <legend>Исполнение</legend>
+          <label><input type="radio" name="variant-order" value="steel" checked><span><i class="sw sw--steel"></i>Сталь</span></label>
+          <label><input type="radio" name="variant-order" value="graphite"><span><i class="sw sw--graphite"></i>Графит</span></label>
+          <label><input type="radio" name="variant-order" value="bordeaux"><span><i class="sw sw--bordeaux"></i>Бордо</span></label>
+        </fieldset>
+        <button class="btn btn--solid" type="button" id="openOrder">Оформить демозаказ</button>
+        <p class="order__note">Часов не существует: это концепт. Оплаты нет, данные из формы никуда не уходят.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-tone="dark">
+    <div class="foot__top">
+      <svg class="foot__mark" viewBox="0 0 104 100" aria-hidden="true"><use href="#tierce"/></svg>
+      <nav aria-label="Разделы в подвале">
+        <a href="#mechanism">Механизм</a><a href="#sign">Знак</a><a href="#materials">Материалы</a><a href="#collection">Исполнения</a><a href="#specs">Характеристики</a>
+      </nav>
+      <address>Мануфактура TIERCE<br>Валь-де-Рюз, кантон Невшатель<br>atelier@tierce.example</address>
+    </div>
+    <p class="foot__word" aria-hidden="true">TIERCE</p>
+    <p class="foot__legal">Концептуальный проект для портфолио. Бренд, часы, цены и история вымышлены, совпадения случайны. Все изображения построены в 3D специально для этого сайта.</p>
+  </footer>
+
+  <dialog class="dlg" id="orderDialog" aria-labelledby="dlg-title">
+    <form class="dlg__form" id="orderForm" novalidate>
+      <button class="dlg__close" type="button" data-close>Закрыть</button>
+      <p class="dlg__demo">Деморежим. Форма проверяет поля, но ничего не отправляет и не сохраняет.</p>
+      <h2 id="dlg-title">Заявка на Fraction 40</h2>
+      <p class="dlg__sum"><span data-field="name">Сталь</span>, <span data-field="ref">F40.1</span>, <span data-field="price">1&#8239;290&#8239;000&nbsp;₽</span></p>
+      <div class="fld"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="off" required aria-describedby="e-name"><p class="fld__err" id="e-name"></p></div>
+      <div class="fld"><label for="f-mail">Электронная почта</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="off" required aria-describedby="e-mail"><p class="fld__err" id="e-mail"></p></div>
+      <div class="fld"><label for="f-wrist">Обхват запястья, мм</label><input id="f-wrist" name="wrist" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="e-wrist h-wrist"><p class="fld__hint" id="h-wrist">Подберём длину ремешка, от 140 до 220</p><p class="fld__err" id="e-wrist"></p></div>
+      <div class="fld fld--check"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><label for="f-ok">Понимаю, что это демонстрация</label><p class="fld__err" id="e-ok"></p></div>
+      <button class="btn btn--solid" type="submit"><span>Отправить демозаявку</span></button>
+    </form>
+    <div class="dlg__done" id="orderDone" hidden tabindex="-1">
+      <svg class="mark" viewBox="0 0 104 100" aria-hidden="true"><use href="#tierce"/></svg>
+      <h2>Демозаявка собрана</h2>
+      <p id="doneText"></p>
+      <p>В настоящем магазине здесь пришло бы письмо с номером экземпляра. Сейчас ничего не отправлено.</p>
+      <button class="btn btn--solid" type="button" data-close>Вернуться к часам</button>
+    </div>
+  </dialog>
+
+  <noscript><style>.intro{display:none}</style></noscript>
+</body>
+</html>
