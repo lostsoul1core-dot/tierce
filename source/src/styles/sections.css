@@ -175,5 +175,5 @@
 .fld--check .fld__err{grid-column:1/-1}
 .btn[aria-busy=true]{opacity:.7;pointer-events:none}
 .dlg__done{align-content:center;justify-items:start}
-.dlg__done .mark{height:64px;fill:var(--claret)}
+.dlg__done .mark{width:66px;height:64px;fill:var(--claret)}
 .dlg__done:focus{outline:none}
