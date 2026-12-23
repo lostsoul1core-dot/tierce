@@ -19,12 +19,12 @@ export async function streamPack(
   const wanted = index.frames.filter(([i]) => i % stride === 0 || i === last);
   for (let part = 0; part < index.parts.length; part++) {
     const queue = wanted.filter(([, p]) => p === part);
-    if (queue.length) await withRetry(() => readPart(`${base}/${index.parts[part]}`, queue, onFrame, opts.signal), opts.signal);
+    if (queue.length) await withRetry(() => readPart(`${base}/${index.parts[part]}`, queue, onFrame, stride > 1, opts.signal), opts.signal);
   }
   return wanted.length;
 }
 
-async function readPart(url: string, queue: PackIndex['frames'], onFrame: (index: number, blob: Blob) => void, outer?: AbortSignal): Promise<void> {
+async function readPart(url: string, queue: PackIndex['frames'], onFrame: (index: number, blob: Blob) => void, partial: boolean, outer?: AbortSignal): Promise<void> {
   const stop = new AbortController();
   outer?.addEventListener('abort', () => stop.abort(), { once: true });
   const res = await fetch(url, { signal: stop.signal });
@@ -48,7 +48,8 @@ async function readPart(url: string, queue: PackIndex['frames'], onFrame: (index
     if (used) { held = held.slice(used); start += used; }
     if (done && queue.length) throw new Error(`Truncated ${url}`);
   }
-  stop.abort(); // nothing else in this file is needed (Save-Data)
+  if (partial) stop.abort(); // nothing else in this file is needed
+  else while (!(await reader.read()).done); // let the request finish, so the browser can cache it
 }
 
 async function withRetry(job: () => Promise<void>, signal?: AbortSignal, attempts = 3): Promise<void> {
