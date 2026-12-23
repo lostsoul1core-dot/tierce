@@ -1,0 +1,25 @@
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/stage.css';
+import './styles/sections.css';
+import { initBeat } from './components/beat';
+import { initDetails } from './components/details';
+import { initDrawing } from './components/drawing';
+import { endIntro } from './components/intro';
+import { initNav } from './components/nav';
+import { initOrder } from './components/order';
+import { initSpin } from './components/spin';
+import { Stage } from './components/stage';
+import { initVariants } from './components/variants';
+import { initScroll } from './lib/scroll';
+
+initScroll();
+const stage = new Stage();
+void stage.init().finally(endIntro);
+initBeat();
+initDetails();
+initVariants();
+initSpin();
+initDrawing();
+initOrder();
+initNav();
